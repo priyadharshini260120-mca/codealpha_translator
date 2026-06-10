@@ -1,0 +1,551 @@
+:root {
+    --primary-color: #4f46e5;
+    --primary-hover: #4338ca;
+    --bg-gradient: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+    --card-bg: rgba(255, 255, 255, 0.06);
+    --card-border: rgba(255, 255, 255, 0.1);
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    background: var(--bg-gradient);
+    color: var(--text-main);
+    overflow-x: hidden;
+    padding: 20px;
+}
+
+/* Background glowing effect */
+.background-glow {
+    position: absolute;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(79, 70, 229, 0.15) 0%, rgba(0, 0, 0, 0) 70%);
+    top: 10%;
+    left: 20%;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.container {
+    position: relative;
+    z-index: 1;
+    background: rgba(30, 41, 59, 0.7);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    max-width: 900px;
+    width: 100%;
+    padding: 40px;
+    border-radius: 24px;
+    border: 1px solid var(--card-border);
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+}
+
+header {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+header h1 {
+    font-size: 2.2rem;
+    font-weight: 600;
+    letter-spacing: -0.5px;
+    margin-bottom: 8px;
+    background: linear-gradient(to right, #fff, #a5b4fc);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+header p {
+    color: var(--text-muted);
+    font-size: 1rem;
+}
+
+.wrapper {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.text-card {
+    flex: 1;
+    min-width: 320px;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 16px;
+    padding: 20px;
+    transition: all 0.3s ease;
+}
+
+.text-card:focus-within {
+    border-color: rgba(99, 102, 241, 0.5);
+    box-shadow: 0 0 15px rgba(99, 102, 241, 0.15);
+}
+
+.card-header select {
+    width: 100%;
+    padding: 12px;
+    background: #0f172a;
+    color: var(--text-main);
+    border: 1px solid var(--card-border);
+    border-radius: 10px;
+    outline: none;
+    font-size: 0.95rem;
+    cursor: pointer;
+}
+
+.textarea-container {
+    margin-top: 15px;
+}
+
+textarea {
+    width: 100%;
+    height: 180px;
+    background: transparent;
+    border: none;
+    outline: none;
+    resize: none;
+    color: var(--text-main);
+    font-size: 1.05rem;
+    line-height: 1.6;
+}
+
+textarea::placeholder {
+    color: #64748b;
+}
+
+.card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 15px;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    padding-top: 15px;
+}
+
+.action-icons {
+    display: flex;
+    gap: 10px;
+}
+
+.btn-icon {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--card-border);
+    color: var(--text-muted);
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+}
+
+.btn-icon:hover {
+    background: var(--primary-color);
+    color: white;
+    transform: translateY(-2px);
+}
+
+.char-count {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+/* Interchange / Swap Button styling */
+.interchange-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#swap-btn {
+    background: rgba(99, 102, 241, 0.1);
+    border: 1px solid rgba(99, 102, 241, 0.2);
+    color: #a5b4fc;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+#swap-btn:hover {
+    background: var(--primary-color);
+    color: white;
+    transform: rotate(180deg);
+}
+
+#translate-btn {
+    width: 100%;
+    padding: 16px;
+    margin-top: 30px;
+    background: var(--primary-color);
+    color: white;
+    border: none;
+    outline: none;
+    border-radius: 12px;
+    font-size: 1.1rem;
+    font-weight: 500;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+}
+
+#translate-btn:hover {
+    background: var(--primary-hover);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(79, 70, 229, 0.4);
+}
+
+#translate-btn:active {
+    transform: translateY(1px);
+}
+
+/* Responsive fixes */
+@media (max-width: 768px) {
+    .wrapper {
+        flex-direction: column;
+    }
+
+    .interchange-container {
+        margin: 10px 0;
+    }
+
+    #swap-btn {
+        transform: rotate(90deg);
+    }
+
+    #swap-btn:hover {
+        transform: rotate(270deg);
+    }
+}
+
+const sourceText=document.getElementById("source-text");
+const targetText=document.getElementById("target-text");
+const sourceLang=document.getElementById("source-lang");
+const targetLang=document.getElementById("target-lang");
+const translateBtn=document.getElementById("translate-btn");
+const swapBtn=document.getElementById("swap-btn");
+const charCount=document.getElementById("char-count");
+
+const copySource=document.getElementById("copy-source");
+const copyTarget=document.getElementById("copy-target");
+const speakSource=document.getElementById("speak-source");
+const speakTarget=document.getElementById("speak-target");
+
+// 1. Live Character Counter (Max Limit 1000)
+sourceText.addEventListener("input", ()=> {
+        let length=sourceText.value.length;
+
+        charCount.textContent=`$ {
+            length
+        }
+
+        / 1000`;
+
+        if (length > 1000) {
+            sourceText.value=sourceText.value.substring(0, 1000);
+            charCount.style.color="#ef4444";
+        }
+
+        else {
+            charCount.style.color="#94a3b8";
+        }
+    });
+
+// 2. Dynamic Language Swap (🔄 Button)
+swapBtn.addEventListener("click", ()=> {
+        if(sourceLang.value==="autodetect") return; // Cannot swap auto-detect
+
+        // Swap dropdown selections
+        let tempLang=sourceLang.value;
+        sourceLang.value=targetLang.value;
+        targetLang.value=tempLang;
+
+        // Swap content texts
+        let tempText=sourceText.value;
+        sourceText.value=targetText.value;
+        targetText.value=tempText;
+
+        // Update char counter
+        charCount.textContent=`$ {
+            sourceText.value.length
+        }
+
+        / 1000`;
+    });
+
+// 3. API Translation with Auto-Detect integration
+translateBtn.addEventListener("click", ()=> {
+        let text=sourceText.value.trim();
+        let fromLang=sourceLang.value;
+        let toLang=targetLang.value;
+
+        // Error Validation: Text input empty ah iruntha shake animation agum
+        if ( !text) {
+            sourceText.parentElement.parentElement.classList.add("shake");
+
+            setTimeout(()=> {
+                    sourceText.parentElement.parentElement.classList.remove("shake");
+                }
+
+                , 400);
+            return;
+        }
+
+        targetText.value="";
+        targetText.placeholder="Processing translation using AI...";
+
+        // If auto-detect is active, the MyMemory API will handle it via 'auto' flag
+        if(fromLang==="autodetect") {
+            fromLang="auto";
+        }
+
+        let apiUrl=`https: //api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=${fromLang}|${toLang}`;
+
+        fetch(apiUrl) .then(res=> res.json()) .then(data=> {
+                if(data.responseData) {
+                    let translated=data.responseData.translatedText;
+                    targetText.value=translated;
+                }
+
+                else {
+                    targetText.value="Translation error occurred.";
+                }
+
+            }) .catch(()=> {
+                targetText.value="Network Error! Please check your connection.";
+            });
+    });
+
+// 4. Advanced Toast Notifications for Copies
+function showToast(message) {
+    const toast=document.createElement("div");
+    toast.textContent=message;
+    toast.style.position="fixed";
+    toast.style.bottom="30px";
+    toast.style.right="30px";
+    toast.style.background="#4f46e5";
+    toast.style.color="white";
+    toast.style.padding="12px 24px";
+    toast.style.borderRadius="8px";
+    toast.style.fontSize="0.9rem";
+    toast.style.boxShadow="0 10px 15px rgba(0,0,0,0.3)";
+    toast.style.zIndex="999";
+    document.body.appendChild(toast);
+
+    setTimeout(()=> {
+            toast.remove();
+        }
+
+        , 2500);
+}
+
+copySource.addEventListener("click", ()=> {
+        if(sourceText.value) {
+            navigator.clipboard.writeText(sourceText.value);
+            showToast("✓ Copied original text to clipboard!");
+        }
+    });
+
+copyTarget.addEventListener("click", ()=> {
+        if(targetText.value) {
+            navigator.clipboard.writeText(targetText.value);
+            showToast("✓ Copied translated text!");
+        }
+    });
+
+const sourceText=document.getElementById("source-text");
+const targetText=document.getElementById("target-text");
+const sourceLang=document.getElementById("source-lang");
+const targetLang=document.getElementById("target-lang");
+const translateBtn=document.getElementById("translate-btn");
+const swapBtn=document.getElementById("swap-btn");
+const charCount=document.getElementById("char-count");
+
+const copySource=document.getElementById("copy-source");
+const copyTarget=document.getElementById("copy-target");
+const speakSource=document.getElementById("speak-source");
+const speakTarget=document.getElementById("speak-target");
+
+// 1. Live Character Counter (Max Limit 1000)
+sourceText.addEventListener("input", ()=> {
+        let length=sourceText.value.length;
+
+        charCount.textContent=`$ {
+            length
+        }
+
+        / 1000`;
+
+        if (length > 1000) {
+            sourceText.value=sourceText.value.substring(0, 1000);
+            charCount.style.color="#ef4444";
+        }
+
+        else {
+            charCount.style.color="#94a3b8";
+        }
+    });
+
+// 2. Dynamic Language Swap (🔄 Button)
+swapBtn.addEventListener("click", ()=> {
+        if(sourceLang.value==="autodetect") return; // Cannot swap auto-detect
+
+        // Swap dropdown selections
+        let tempLang=sourceLang.value;
+        sourceLang.value=targetLang.value;
+        targetLang.value=tempLang;
+
+        // Swap content texts
+        let tempText=sourceText.value;
+        sourceText.value=targetText.value;
+        targetText.value=tempText;
+
+        // Update char counter
+        charCount.textContent=`$ {
+            sourceText.value.length
+        }
+
+        / 1000`;
+    });
+
+// 3. API Translation with Auto-Detect integration
+translateBtn.addEventListener("click", ()=> {
+        let text=sourceText.value.trim();
+        let fromLang=sourceLang.value;
+        let toLang=targetLang.value;
+
+        // Error Validation: Text input empty ah iruntha shake animation agum
+        if ( !text) {
+            sourceText.parentElement.parentElement.classList.add("shake");
+
+            setTimeout(()=> {
+                    sourceText.parentElement.parentElement.classList.remove("shake");
+                }
+
+                , 400);
+            return;
+        }
+
+        targetText.value="";
+        targetText.placeholder="Processing translation using AI...";
+
+        // If auto-detect is active, the MyMemory API will handle it via 'auto' flag
+        if(fromLang==="autodetect") {
+            fromLang="auto";
+        }
+
+        let apiUrl=`https: //api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=${fromLang}|${toLang}`;
+
+        fetch(apiUrl) .then(res=> res.json()) .then(data=> {
+                if(data.responseData) {
+                    let translated=data.responseData.translatedText;
+                    targetText.value=translated;
+                }
+
+                else {
+                    targetText.value="Translation error occurred.";
+                }
+
+            }) .catch(()=> {
+                targetText.value="Network Error! Please check your connection.";
+            });
+    });
+
+// 4. Advanced Toast Notifications for Copies
+function showToast(message) {
+    const toast=document.createElement("div");
+    toast.textContent=message;
+    toast.style.position="fixed";
+    toast.style.bottom="30px";
+    toast.style.right="30px";
+    toast.style.background="#4f46e5";
+    toast.style.color="white";
+    toast.style.padding="12px 24px";
+    toast.style.borderRadius="8px";
+    toast.style.fontSize="0.9rem";
+    toast.style.boxShadow="0 10px 15px rgba(0,0,0,0.3)";
+    toast.style.zIndex="999";
+    document.body.appendChild(toast);
+
+    setTimeout(()=> {
+            toast.remove();
+        }
+
+        , 2500);
+}
+
+copySource.addEventListener("click", ()=> {
+        if(sourceText.value) {
+            navigator.clipboard.writeText(sourceText.value);
+            showToast("✓ Copied original text to clipboard!");
+        }
+    });
+
+copyTarget.addEventListener("click", ()=> {
+        if(targetText.value) {
+            navigator.clipboard.writeText(targetText.value);
+            showToast("✓ Copied translated text!");
+        }
+    });
+
+// 5. Inbuilt Accent TTS (Text-To-Speech)
+speakSource.addEventListener("click", ()=> {
+        if(sourceText.value) {
+            let utterance=new SpeechSynthesisUtterance(sourceText.value);
+
+            if(sourceLang.value !=="autodetect") {
+                utterance.lang=sourceLang.value;
+            }
+
+            speechSynthesis.speak(utterance);
+        }
+    });
+
+speakTarget.addEventListener("click", ()=> {
+        if(targetText.value) {
+            let utterance=new SpeechSynthesisUtterance(targetText.value);
+            utterance.lang=targetLang.value;
+            speechSynthesis.speak(utterance);
+        }
+    });
+
+/* Shake Animation for Validation */
+.shake {
+    animation: shakeEffect 0.4s ease-in-out;
+}
+
+@keyframes shakeEffect {
+
+    0%,
+    100% {
+        transform: translateX(0);
+    }
+
+    25% {
+        transform: translateX(-6px);
+    }
+
+    75% {
+        transform: translateX(6px);
+    }
+}

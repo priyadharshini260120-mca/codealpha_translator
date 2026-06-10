@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI-Powered Premium Translator</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="background-glow"></div>
+
+    <div class="container">
+        <header>
+            <h1><i class="fa-solid fa-language"></i> Premium Translator</h1>
+            <p>Translate seamlessly across global languages instantly</p>
+        </header>
+        
+        <div class="wrapper">
+            <div class="text-card source-card">
+                <div class="card-header">
+                    <select id="source-lang">
+                        <option value="autodetect">🌐 Auto-Detect Language</option>
+                        <option value="en-GB" selected>English</option>
+                        <option value="ta-IN">Tamil (தமிழ்)</option>
+                        <option value="hi-IN">Hindi (हिंदी)</option>
+                        <option value="es-ES">Spanish</option>
+                        <option value="fr-FR">French</option>
+                    </select>
+                </div>
+                <div class="textarea-container">
+                    <textarea id="source-text" placeholder="Type or paste your text here..."></textarea>
+                </div>
+                <div class="card-footer">
+                    <div class="action-icons">
+                        <button id="speak-source" class="btn-icon" title="Listen"><i class="fas fa-volume-up"></i></button>
+                        <button id="copy-source" class="btn-icon" title="Copy"><i class="fas fa-copy"></i></button>
+                    </div>
+                    <span class="char-count" id="char-count">0 / 1000</span>
+                </div>
+            </div>
+
+            <div class="interchange-container">
+                <button id="swap-btn" title="Swap Languages"><i class="fa-solid fa-arrows-rotate"></i></button>
+            </div>
+
+            <div class="text-card target-card">
+                <div class="card-header">
+                    <select id="target-lang">
+                        <option value="ta-IN" selected>Tamil (தமிழ்)</option>
+                        <option value="en-GB">English</option>
+                        <option value="hi-IN">Hindi (हिंदी)</option>
+                        <option value="es-ES">Spanish</option>
+                        <option value="fr-FR">French</option>
+                    </select>
+                </div>
+                <div class="textarea-container">
+                    <textarea id="target-text" placeholder="Translation will appear here..." readonly></textarea>
+                </div>
+                <div class="card-footer">
+                    <div class="action-icons">
+                        <button id="speak-target" class="btn-icon" title="Listen"><i class="fas fa-volume-up"></i></button>
+                        <button id="copy-target" class="btn-icon" title="Copy"><i class="fas fa-copy"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <button id="translate-btn">
+            <span>Translate Text</span> <i class="fa-solid fa-arrow-right-long"></i>
+        </button>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
+
